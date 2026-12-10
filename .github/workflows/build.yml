@@ -1,0 +1,23 @@
+name: Build TypeClipboard
+on:
+  push:
+    branches: [main, feature/masked-password-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build Release
+        run: msbuild TypeClipboard/TypeClipboard.csproj /p:Configuration=Release /p:Platform=AnyCPU
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TypeClipboard-Windows
+          path: |
+            TypeClipboard/bin/Release/TypeClipboard.exe
+            TypeClipboard/bin/Release/TypeClipboard.exe.config
+            LICENSE
+          if-no-files-found: error

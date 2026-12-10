@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -12,10 +11,27 @@ namespace TypeClipboard
 
         private LowLevelKeyboardListener _listener;
         private Typer _tc;
+        private CheckBox _hideText;
 
         public Form1()
         {
             InitializeComponent();
+            var hideText = new CheckBox
+            {
+                Text = "Hide text",
+                AutoSize = true,
+                Checked = true,
+                Location = new System.Drawing.Point(12, 150)
+            };
+            ClientSize = new System.Drawing.Size(ClientSize.Width, ClientSize.Height + 25);
+            Controls.Add(hideText);
+            _hideText = hideText;
+            textBox2.UseSystemPasswordChar = true;
+            hideText.CheckedChanged += (sender, args) =>
+            {
+                textBox2.UseSystemPasswordChar = hideText.Checked;
+                UpdateTextbox();
+            };
             Thread.Sleep(100);
         }
 
@@ -43,29 +59,9 @@ namespace TypeClipboard
             if (Clipboard.ContainsText(TextDataFormat.UnicodeText))
             {
                 String clipboard = Clipboard.GetText(TextDataFormat.UnicodeText);
-                StringBuilder sb = new StringBuilder();
-
-                if (clipboard.Length <= 4)
-                {
-                    sb.Append(" (" + clipboard.Length.ToString() + " characters)");
-                }
-                else if (clipboard.Length <= 9)
-                {
-                    sb.Append(clipboard.Substring(0, 1));
-                    sb.Append("...");
-                    sb.Append(clipboard.Substring(clipboard.Length - 1));
-                    sb.Append(" (" + clipboard.Length.ToString() + " characters)");
-                }
-                else
-                {
-                    sb.Append(clipboard.Substring(0, 3));
-                    sb.Append("...");
-                    sb.Append(clipboard.Substring(clipboard.Length - 3));
-                    sb.Append(" (" + clipboard.Length.ToString() + " characters)");
-                }
-
-                
-                textBox1.Text = sb.ToString();
+                textBox1.Text = _hideText == null || _hideText.Checked
+                    ? $"({clipboard.Length} characters)"
+                    : clipboard;
             }
             else
             {
