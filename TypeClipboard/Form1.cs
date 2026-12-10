@@ -12,6 +12,7 @@ namespace TypeClipboard
         private LowLevelKeyboardListener _listener;
         private Typer _tc;
         private CheckBox _hideText;
+        private CheckBox _autoCopy;
 
         public Form1()
         {
@@ -23,7 +24,7 @@ namespace TypeClipboard
                 Checked = true,
                 Location = new System.Drawing.Point(12, 150)
             };
-            ClientSize = new System.Drawing.Size(ClientSize.Width, ClientSize.Height + 25);
+            ClientSize = new System.Drawing.Size(ClientSize.Width, ClientSize.Height + 48);
             Controls.Add(hideText);
             _hideText = hideText;
             textBox2.UseSystemPasswordChar = true;
@@ -31,6 +32,19 @@ namespace TypeClipboard
             {
                 textBox2.UseSystemPasswordChar = hideText.Checked;
                 UpdateTextbox();
+            };
+            _autoCopy = new CheckBox
+            {
+                Text = "Always copy clipboard to buffer",
+                AutoSize = true,
+                Checked = true,
+                Location = new System.Drawing.Point(12, 173)
+            };
+            Controls.Add(_autoCopy);
+            _autoCopy.CheckedChanged += (sender, args) =>
+            {
+                if (_autoCopy.Checked)
+                    CopyClipboardAutomatically();
             };
             Thread.Sleep(100);
         }
@@ -69,6 +83,12 @@ namespace TypeClipboard
             }
         }
 
+        private void CopyClipboardAutomatically()
+        {
+            if (_autoCopy.Checked && Clipboard.ContainsText(TextDataFormat.UnicodeText))
+                textBox2.Text = Clipboard.GetText(TextDataFormat.UnicodeText);
+        }
+
         private void Form1_Activated(object sender, EventArgs e)
         {
             UpdateTextbox();
@@ -101,8 +121,10 @@ namespace TypeClipboard
 
             ClipboardNotification.ClipboardUpdate += delegate (object cb_sender, EventArgs cb_e)
             {
+                CopyClipboardAutomatically();
                 UpdateTextbox();
             };
+            CopyClipboardAutomatically();
             UpdateTextbox();
         }
 
