@@ -21,15 +21,17 @@ namespace TypeClipboard
             {
                 Text = "Hide text",
                 AutoSize = true,
-                Checked = true,
+                Checked = Properties.Settings.Default.hideText,
                 Location = new System.Drawing.Point(12, 150)
             };
             ClientSize = new System.Drawing.Size(ClientSize.Width, ClientSize.Height + 48);
             Controls.Add(hideText);
             _hideText = hideText;
-            textBox2.UseSystemPasswordChar = true;
+            textBox2.UseSystemPasswordChar = hideText.Checked;
             hideText.CheckedChanged += (sender, args) =>
             {
+                Properties.Settings.Default.hideText = hideText.Checked;
+                Properties.Settings.Default.Save();
                 textBox2.UseSystemPasswordChar = hideText.Checked;
                 UpdateTextbox();
             };
@@ -37,12 +39,14 @@ namespace TypeClipboard
             {
                 Text = "Always copy clipboard to buffer",
                 AutoSize = true,
-                Checked = true,
+                Checked = Properties.Settings.Default.autoCopyClipboard,
                 Location = new System.Drawing.Point(12, 173)
             };
             Controls.Add(_autoCopy);
             _autoCopy.CheckedChanged += (sender, args) =>
             {
+                Properties.Settings.Default.autoCopyClipboard = _autoCopy.Checked;
+                Properties.Settings.Default.Save();
                 if (_autoCopy.Checked)
                     CopyClipboardAutomatically();
             };
