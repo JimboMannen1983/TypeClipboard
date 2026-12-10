@@ -182,24 +182,24 @@ namespace TypeClipboard
             // numInterkeyDelay
             // 
             this.numInterkeyDelay.Increment = new decimal(new int[] {
-            10,
+            1,
             0,
             0,
             0});
             this.numInterkeyDelay.Location = new System.Drawing.Point(276, 123);
             this.numInterkeyDelay.Margin = new System.Windows.Forms.Padding(2);
             this.numInterkeyDelay.Maximum = new decimal(new int[] {
-            500,
+            1000,
             0,
             0,
             0});
             this.numInterkeyDelay.Minimum = new decimal(new int[] {
-            10,
+            1,
             0,
             0,
             0});
             this.numInterkeyDelay.Name = "numInterkeyDelay";
-            this.numInterkeyDelay.ReadOnly = true;
+            this.numInterkeyDelay.ReadOnly = false;
             this.numInterkeyDelay.Size = new System.Drawing.Size(45, 20);
             this.numInterkeyDelay.TabIndex = 12;
             this.numInterkeyDelay.Value = new decimal(new int[] {
