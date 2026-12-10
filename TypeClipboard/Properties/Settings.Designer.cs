@@ -82,5 +82,20 @@ namespace TypeClipboard.Properties {
                 this["interkeyDelayMS"] = value;
             }
         }
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool hideText {
+            get { return ((bool)(this["hideText"])); }
+            set { this["hideText"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool autoCopyClipboard {
+            get { return ((bool)(this["autoCopyClipboard"])); }
+            set { this["autoCopyClipboard"] = value; }
+        }
     }
 }
